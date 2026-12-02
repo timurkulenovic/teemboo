@@ -50,10 +50,11 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="fade-up">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-stone">
-              Teemboo — Quiet essentials
+            <img src="/logo-elephant.svg" alt="Teemboo" className="h-20 w-auto sm:h-28" />
+            <p className="mt-5 text-[11px] uppercase tracking-[0.3em] text-stone">
+              Quiet essentials
             </p>
-            <h1 className="mt-6 font-display text-5xl font-light leading-[0.95] tracking-tighter-2 sm:text-6xl md:text-7xl">
+            <h1 className="mt-8 font-display text-5xl font-light leading-[0.95] tracking-tighter-2 sm:text-6xl md:text-7xl">
               The t-shirt,
               <br />
               <span className="italic">reduced</span> to its
@@ -271,10 +272,8 @@ export default function Home() {
 
       {/* Editorial closing */}
       <section className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-stone">
-          Teemboo
-        </p>
-        <p className="mt-6 font-display text-2xl font-light leading-relaxed tracking-tighter-2 sm:text-3xl">
+        <img src="/logo-elephant.svg" alt="Teemboo" className="mx-auto h-28 w-auto sm:h-36" />
+        <p className="mt-12 font-display text-2xl font-light leading-relaxed tracking-tighter-2 sm:text-3xl">
           “The best t-shirt is the one you forget you're wearing — until you
           reach for it again the next morning.”
         </p>

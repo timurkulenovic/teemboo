@@ -58,12 +58,10 @@ export default function Navbar() {
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        {/* Center: wordmark */}
-        <Link
-          to="/"
-          className="font-display text-2xl font-medium tracking-tighter-2 sm:text-3xl"
-        >
-          Teemboo
+        {/* Center: logo */}
+        <Link to="/" aria-label="Teemboo home" className="flex items-center gap-2.5 sm:gap-3">
+          <img src="/logo-elephant.svg" alt="" className="h-7 w-auto sm:h-9" />
+          <img src="/logo-wordmark.svg" alt="Teemboo" className="h-3.5 w-auto sm:h-[18px]" />
         </Link>
 
         {/* Right: cart + home link */}

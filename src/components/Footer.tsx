@@ -19,8 +19,9 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Brand + newsletter */}
           <div>
-            <Link to="/" className="font-display text-3xl tracking-tighter-2">
-              Teemboo
+            <Link to="/" aria-label="Teemboo home" className="inline-flex items-center gap-3">
+              <img src="/logo-elephant.svg" alt="" className="h-10 w-auto" />
+              <img src="/logo-wordmark.svg" alt="Teemboo" className="h-5 w-auto" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-stone">
               Minimalist t-shirts cut from organic cotton. Quiet essentials,
