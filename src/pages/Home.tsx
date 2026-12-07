@@ -106,7 +106,6 @@ export default function Home() {
                   <div className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                     <ProductImage
                       color={p.color}
-                      design={p.design}
                       colorName={p.colorName}
                       className="h-full w-full"
                     />

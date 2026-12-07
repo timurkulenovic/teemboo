@@ -1,7 +1,5 @@
 interface ProductImageProps {
   color: string;
-  /** artwork printed on the chest (transparent image) */
-  design?: string;
   colorName?: string;
   className?: string;
   /** show the color name label */
@@ -17,7 +15,6 @@ const TEE_COLLAR = "M82 38 C90 50 110 50 118 38";
 
 export default function ProductImage({
   color,
-  design,
   colorName,
   className = "",
   labeled = false,
@@ -56,10 +53,6 @@ export default function ProductImage({
         <path d={TEE_PATH} fill={color} />
       </g>
       <path d={TEE_PATH} fill={`url(#shade-${color.replace("#", "")})`} opacity="0.9" />
-      {design && (
-        // Print area on the chest; tall figures fill it, wide designs sit at the top like a chest print.
-        <image href={design} x="72" y="62" width="56" height="106" preserveAspectRatio="xMidYMin meet" />
-      )}
       <path
         d={TEE_COLLAR}
         fill="none"
