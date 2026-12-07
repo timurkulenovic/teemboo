@@ -1,0 +1,97 @@
+{
+  "neo": {
+    "white": "/mockups/faceless/neo/white.jpg"
+  },
+  "marty": {
+    "white": "/mockups/faceless/marty/white.jpg",
+    "grey": "/mockups/faceless/marty/grey.jpg",
+    "black": "/mockups/faceless/marty/black.jpg",
+    "blue": "/mockups/faceless/marty/blue.jpg"
+  },
+  "mia": {
+    "white": "/mockups/faceless/mia/white.jpg",
+    "grey": "/mockups/faceless/mia/grey.jpg",
+    "black": "/mockups/faceless/mia/black.jpg",
+    "blue": "/mockups/faceless/mia/blue.jpg"
+  },
+  "bride": {
+    "white": "/mockups/faceless/bride/white.jpg",
+    "grey": "/mockups/faceless/bride/grey.jpg",
+    "black": "/mockups/faceless/bride/black.jpg",
+    "blue": "/mockups/faceless/bride/blue.jpg"
+  },
+  "indy": {
+    "white": "/mockups/faceless/indy/white.jpg",
+    "grey": "/mockups/faceless/indy/grey.jpg",
+    "black": "/mockups/faceless/indy/black.jpg",
+    "blue": "/mockups/faceless/indy/blue.jpg"
+  },
+  "don": {
+    "white": "/mockups/faceless/don/white.jpg"
+  },
+  "forrest": {
+    "white": "/mockups/faceless/forrest/white.jpg",
+    "grey": "/mockups/faceless/forrest/grey.jpg",
+    "black": "/mockups/faceless/forrest/black.jpg",
+    "blue": "/mockups/faceless/forrest/blue.jpg"
+  },
+  "harry": {
+    "white": "/mockups/faceless/harry/white.jpg"
+  },
+  "glasses-scar": {
+    "white": "/mockups/faceless/glasses-scar/white.jpg"
+  },
+  "abbey-road": {
+    "white": "/mockups/faceless/abbey-road/white.jpg",
+    "grey": "/mockups/faceless/abbey-road/grey.jpg",
+    "black": "/mockups/faceless/abbey-road/black.jpg",
+    "blue": "/mockups/faceless/abbey-road/blue.jpg"
+  },
+  "mj": {
+    "white": "/mockups/faceless/mj/white.jpg",
+    "grey": "/mockups/faceless/mj/grey.jpg",
+    "black": "/mockups/faceless/mj/black.jpg",
+    "blue": "/mockups/faceless/mj/blue.jpg"
+  },
+  "freddie": {
+    "white": "/mockups/faceless/freddie/white.jpg",
+    "grey": "/mockups/faceless/freddie/grey.jpg",
+    "black": "/mockups/faceless/freddie/black.jpg",
+    "blue": "/mockups/faceless/freddie/blue.jpg"
+  },
+  "player-456": {
+    "white": "/mockups/faceless/player-456/white.jpg",
+    "grey": "/mockups/faceless/player-456/grey.jpg",
+    "black": "/mockups/faceless/player-456/black.jpg",
+    "blue": "/mockups/faceless/player-456/blue.jpg"
+  },
+  "heisenberg": {
+    "white": "/mockups/faceless/heisenberg/white.jpg",
+    "grey": "/mockups/faceless/heisenberg/grey.jpg",
+    "black": "/mockups/faceless/heisenberg/black.jpg",
+    "blue": "/mockups/faceless/heisenberg/blue.jpg"
+  },
+  "hazmat": {
+    "white": "/mockups/faceless/hazmat/white.jpg",
+    "grey": "/mockups/faceless/hazmat/grey.jpg",
+    "black": "/mockups/faceless/hazmat/black.jpg",
+    "blue": "/mockups/faceless/hazmat/blue.jpg"
+  },
+  "daft-punk": {
+    "white": "/mockups/faceless/daft-punk/white.jpg"
+  },
+  "elvis": {
+    "grey": "/mockups/faceless/elvis/grey.jpg",
+    "black": "/mockups/faceless/elvis/black.jpg",
+    "blue": "/mockups/faceless/elvis/blue.jpg"
+  },
+  "dorothy": {
+    "white": "/mockups/faceless/dorothy/white.jpg",
+    "grey": "/mockups/faceless/dorothy/grey.jpg",
+    "black": "/mockups/faceless/dorothy/black.jpg",
+    "blue": "/mockups/faceless/dorothy/blue.jpg"
+  },
+  "shelby": {
+    "white": "/mockups/faceless/shelby/white.jpg"
+  }
+}

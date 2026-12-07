@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { X, Plus, Minus, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/format";
-import ProductImage from "./ProductImage";
+import { TEE_LABEL } from "../utils/tee";
 
 export default function CartDrawer() {
   const { items, isOpen, close, remove, setQuantity, subtotal, count } =
@@ -61,7 +61,7 @@ export default function CartDrawer() {
               <ul className="divide-y divide-line">
                 {items.map((item) => (
                   <li
-                    key={`${item.product.id}-${item.size}`}
+                    key={`${item.product.id}-${item.size}-${item.colour}`}
                     className="flex gap-4 py-5"
                   >
                     <Link
@@ -69,11 +69,13 @@ export default function CartDrawer() {
                       onClick={close}
                       className="shrink-0"
                     >
-                      <ProductImage
-                        color={item.product.color}
-                        colorName={item.product.colorName}
-                        className="h-24 w-24 rounded-sm"
-                      />
+                      <span className="relative block h-24 w-24 overflow-hidden rounded-sm bg-paper">
+                        <img
+                          src={item.product.mockups[item.colour]}
+                          alt=""
+                          className="absolute inset-0 h-full w-full object-contain p-1 mix-blend-multiply"
+                        />
+                      </span>
                     </Link>
                     <div className="flex flex-1 flex-col">
                       <div className="flex justify-between gap-2">
@@ -86,7 +88,7 @@ export default function CartDrawer() {
                             {item.product.name}
                           </Link>
                           <p className="mt-0.5 text-xs text-stone">
-                            {item.product.colorName} · {item.size}
+                            {TEE_LABEL[item.colour]} · {item.size}
                           </p>
                         </div>
                         <p className="text-sm tabular-nums">
@@ -102,6 +104,7 @@ export default function CartDrawer() {
                                 item.product.id,
                                 item.size,
                                 item.quantity - 1,
+                                item.colour,
                               )
                             }
                             aria-label="Decrease quantity"
@@ -118,6 +121,7 @@ export default function CartDrawer() {
                                 item.product.id,
                                 item.size,
                                 item.quantity + 1,
+                                item.colour,
                               )
                             }
                             aria-label="Increase quantity"
@@ -127,7 +131,7 @@ export default function CartDrawer() {
                           </button>
                         </div>
                         <button
-                          onClick={() => remove(item.product.id, item.size)}
+                          onClick={() => remove(item.product.id, item.size, item.colour)}
                           className="text-[11px] uppercase tracking-[0.15em] text-stone underline-offset-4 hover:underline"
                         >
                           Remove

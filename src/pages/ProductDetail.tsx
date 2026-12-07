@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Check, Minus, Plus, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check, Maximize2, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { getProduct, products } from "../data/products";
-import type { Size } from "../types";
+import type { Size, TeeColour } from "../types";
+import { TEE_LABEL, teeColours } from "../utils/tee";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../context/CartContext";
-import ProductImage from "../components/ProductImage";
 import ProductCard from "../components/ProductCard";
 
 export default function ProductDetail() {
@@ -16,12 +16,31 @@ export default function ProductDetail() {
   const [size, setSize] = useState<Size | null>(null);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const colours = product ? teeColours(product) : [];
+  const [colour, setColour] = useState<TeeColour | undefined>(colours[0]);
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const photo = colour ? product?.mockups[colour] : undefined;
 
   useEffect(() => {
     setSize(null);
     setQty(1);
     setAdded(false);
-  }, [id]);
+    setColour(product ? teeColours(product)[0] : undefined);
+    setZoomOpen(false);
+  }, [id, product]);
+
+  // Zoom pop-up: Esc closes it, and the page behind does not scroll.
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoomOpen(false);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [zoomOpen]);
 
   if (!product) {
     return (
@@ -44,11 +63,11 @@ export default function ProductDetail() {
 
   const related = products
     .filter((p) => p.id !== product.id && p.category === product.category)
-    .slice(0, 3);
+    .slice(0, 4);
 
   const handleAdd = () => {
-    if (!size) return;
-    add(product, size, qty);
+    if (!size || !colour) return;
+    add(product, size, qty, colour);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
@@ -71,31 +90,26 @@ export default function ProductDetail() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Image column */}
           <div className="flex flex-col gap-4 fade-up">
-            <div className="overflow-hidden rounded-sm bg-mist">
-              <ProductImage
-                color={product.color}
-                colorName={product.colorName}
-                className="aspect-[4/5] w-full"
-              />
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              {[
-                { color: product.color, name: product.colorName },
-                { color: "#e9e6df", name: "Bone" },
-                { color: "#1f1f1f", name: "Ink" },
-              ].map((sw) => (
-                <div
-                  key={sw.name}
-                  className="overflow-hidden rounded-sm bg-mist"
+            {/* Photo of the chosen colour, laid out like the Bosnian Dragons shop */}
+            {photo && (
+              <div className="relative aspect-square overflow-hidden bg-paper">
+                <img
+                  src={photo}
+                  alt={`${product.name}, ${colour ? TEE_LABEL[colour] : ""}`}
+                  className="absolute inset-0 h-full w-full object-contain p-6 mix-blend-multiply"
+                />
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(true)}
+                  aria-label="Zoom in"
+                  className="absolute inset-0 cursor-zoom-in"
                 >
-                  <ProductImage
-                    color={sw.color}
-                    colorName={sw.name}
-                    className="aspect-[4/5] w-full opacity-80"
-                  />
-                </div>
-              ))}
-            </div>
+                  <span aria-hidden className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow">
+                    <Maximize2 size={14} strokeWidth={1.5} />
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Info column */}
@@ -107,11 +121,6 @@ export default function ProductDetail() {
               {product.isNew && (
                 <span className="border border-ink px-2 py-0.5 text-[10px] uppercase tracking-[0.18em]">
                   New
-                </span>
-              )}
-              {product.category === "Limited" && (
-                <span className="bg-ink px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-paper">
-                  Limited
                 </span>
               )}
             </div>
@@ -127,6 +136,34 @@ export default function ProductDetail() {
             <p className="mt-6 max-w-md text-sm leading-relaxed text-stone">
               {product.description}
             </p>
+
+            {/* Colour selector: a small photo of each tee colour */}
+            {colours.length > 1 && (
+              <div className="mt-8">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-stone">
+                  Colour{colour ? ` — ${TEE_LABEL[colour]}` : ""}
+                </span>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {colours.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setColour(c)}
+                      aria-pressed={c === colour}
+                      aria-label={TEE_LABEL[c]}
+                      className={`flex w-24 flex-col items-center gap-1.5 border p-1.5 text-[11px] transition-colors ${
+                        c === colour ? "border-ink ring-1 ring-ink" : "border-line hover:border-ink"
+                      }`}
+                    >
+                      <span className="relative block aspect-square w-full bg-paper">
+                        <img src={product.mockups[c]} alt="" className="absolute inset-0 h-full w-full object-contain p-1 mix-blend-multiply" />
+                      </span>
+                      <span className={c === colour ? "font-semibold text-ink" : "text-stone"}>{TEE_LABEL[c]}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Size selector */}
             <div className="mt-8">
@@ -240,6 +277,29 @@ export default function ProductDetail() {
         </div>
       </section>
 
+      {/* Zoom pop-up: dimmed page behind; clicking outside the photo closes it */}
+      {zoomOpen && photo && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={product.name}
+          onClick={() => setZoomOpen(false)}
+        >
+          <div className="relative max-h-full w-full max-w-3xl bg-paper" onClick={(e) => e.stopPropagation()}>
+            <img src={photo} alt={product.name} className="max-h-[90vh] w-full object-contain mix-blend-multiply" />
+            <button
+              type="button"
+              onClick={() => setZoomOpen(false)}
+              aria-label="Close"
+              className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow"
+            >
+              <X size={16} strokeWidth={1.5} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Related */}
       {related.length > 0 && (
         <section className="border-t border-line bg-mist/50">
@@ -247,7 +307,7 @@ export default function ProductDetail() {
             <h2 className="mb-10 font-display text-2xl font-light tracking-tighter-2 sm:text-3xl">
               You may also like
             </h2>
-            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
               {related.map((p, i) => (
                 <ProductCard key={p.id} product={p} index={i} />
               ))}

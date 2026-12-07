@@ -7,7 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { CartItem, Product, Size } from "../types";
+import type { CartItem, Product, Size, TeeColour } from "../types";
+import { getProduct } from "../data/products";
 
 interface CartContextValue {
   items: CartItem[];
@@ -16,14 +17,17 @@ interface CartContextValue {
   subtotal: number;
   open: () => void;
   close: () => void;
-  add: (product: Product, size: Size, quantity?: number) => void;
-  remove: (productId: string, size: Size) => void;
-  setQuantity: (productId: string, size: Size, quantity: number) => void;
+  add: (product: Product, size: Size, quantity: number, colour: TeeColour) => void;
+  remove: (productId: string, size: Size, colour: TeeColour) => void;
+  setQuantity: (productId: string, size: Size, quantity: number, colour: TeeColour) => void;
   clear: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "teemboo-cart";
+
+const same = (i: CartItem, productId: string, size: Size, colour: TeeColour) =>
+  i.product.id === productId && i.size === size && i.colour === colour;
 
 function loadInitial(): CartItem[] {
   try {
@@ -31,7 +35,11 @@ function loadInitial(): CartItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartItem[];
     if (!Array.isArray(parsed)) return [];
-    return parsed;
+    // Refresh each product from the catalogue and drop items that no longer exist or lack a colour.
+    return parsed.flatMap((item) => {
+      const product = getProduct(item.product?.id);
+      return product && item.colour && product.mockups[item.colour] ? [{ ...item, product }] : [];
+    });
   } catch {
     return [];
   }
@@ -49,35 +57,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  const add = useCallback((product: Product, size: Size, quantity = 1) => {
+  const add = useCallback((product: Product, size: Size, quantity: number, colour: TeeColour) => {
     setItems((prev) => {
-      const existing = prev.find(
-        (i) => i.product.id === product.id && i.size === size,
-      );
+      const existing = prev.find((i) => same(i, product.id, size, colour));
       if (existing) {
         return prev.map((i) =>
-          i.product.id === product.id && i.size === size
-            ? { ...i, quantity: i.quantity + quantity }
-            : i,
+          same(i, product.id, size, colour) ? { ...i, quantity: i.quantity + quantity } : i,
         );
       }
-      return [...prev, { product, size, quantity }];
+      return [...prev, { product, size, quantity, colour }];
     });
     setIsOpen(true);
   }, []);
 
-  const remove = useCallback((productId: string, size: Size) => {
-    setItems((prev) =>
-      prev.filter((i) => !(i.product.id === productId && i.size === size)),
-    );
+  const remove = useCallback((productId: string, size: Size, colour: TeeColour) => {
+    setItems((prev) => prev.filter((i) => !same(i, productId, size, colour)));
   }, []);
 
   const setQuantity = useCallback(
-    (productId: string, size: Size, quantity: number) => {
+    (productId: string, size: Size, quantity: number, colour: TeeColour) => {
       setItems((prev) =>
         prev
           .map((i) =>
-            i.product.id === productId && i.size === size
+            same(i, productId, size, colour)
               ? { ...i, quantity: Math.max(0, quantity) }
               : i,
           )

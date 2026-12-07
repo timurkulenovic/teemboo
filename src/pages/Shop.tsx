@@ -4,7 +4,8 @@ import { products } from "../data/products";
 import type { Product } from "../types";
 import ProductCard from "../components/ProductCard";
 
-const CATEGORIES = ["All", "Essentials", "Collections", "Limited"] as const;
+// Tabs, also the order tees are listed in under "All". Movies covers films and TV shows.
+const CATEGORIES = ["All", "Movies", "Music", "Sport"] as const;
 
 const SORTS = [
   { id: "featured", label: "Featured" },
@@ -48,7 +49,13 @@ export default function Shop() {
       activeCategory === "All"
         ? products
         : products.filter((p) => p.category === activeCategory);
-    return sortProducts(base, sort);
+    const sorted = sortProducts(base, sort);
+    // Under "All": Movies first, then Music, then Sport (stable, so the sort order holds inside each).
+    if (activeCategory === "All" && sort === "featured") {
+      const rank = (p: Product) => CATEGORIES.indexOf(p.category);
+      return [...sorted].sort((a, b) => rank(a) - rank(b));
+    }
+    return sorted;
   }, [activeCategory, sort]);
 
   const setCategory = (next: string) => {
@@ -130,11 +137,13 @@ export default function Shop() {
           <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
             <p className="font-display text-2xl">Nothing here yet</p>
             <p className="text-sm text-stone">
-              No tees in this category. Try another filter.
+              {activeCategory === "Sport"
+                ? "Sport designs are coming soon."
+                : "No tees in this category. Try another filter."}
             </p>
           </div>
         ) : (
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4">
             {filtered.map((p, i) => (
               <ProductCard key={p.id} product={p} index={i} />
             ))}

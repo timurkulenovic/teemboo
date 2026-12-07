@@ -2,28 +2,35 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { products } from "../data/products";
 import ProductCard from "../components/ProductCard";
-import ProductImage from "../components/ProductImage";
+import { TEE_LABEL, teeColours } from "../utils/tee";
 
 const featured = products.filter((p) => p.featured).slice(0, 3);
 const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
 
 const categories = [
   {
-    name: "Essentials",
-    blurb: "The everyday foundation.",
-    to: "/shop?category=Essentials",
+    name: "Movies",
+    blurb: "Films and TV, told by the outfit.",
+    to: "/shop?category=Movies",
   },
   {
-    name: "Collections",
-    blurb: "Seasonal studies in color.",
-    to: "/shop?category=Collections",
+    name: "Music",
+    blurb: "Stage looks you know by heart.",
+    to: "/shop?category=Music",
   },
   {
-    name: "Limited",
-    blurb: "Small runs, signed quietly.",
-    to: "/shop?category=Limited",
+    name: "Sport",
+    blurb: "Coming soon.",
+    to: "/shop?category=Sport",
   },
 ];
+
+// Hero: two featured tees, one on a light shirt and one on a dark shirt.
+const heroTees = featured.slice(0, 2).map((p, i) => {
+  const colours = teeColours(p);
+  const colour = (i === 0 ? colours.find((c) => c === "white") : colours.find((c) => c !== "white")) ?? colours[0];
+  return { product: p, colour };
+});
 
 const values = [
   {
@@ -50,10 +57,11 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="fade-up">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-stone">
-              Teemboo — Quiet essentials
+            <img src="/logo-elephant.svg" alt="Teemboo" className="h-20 w-auto sm:h-28" />
+            <p className="mt-5 text-[11px] uppercase tracking-[0.3em] text-stone">
+              Quiet essentials
             </p>
-            <h1 className="mt-6 font-display text-5xl font-light leading-[0.95] tracking-tighter-2 sm:text-6xl md:text-7xl">
+            <h1 className="mt-8 font-display text-5xl font-light leading-[0.95] tracking-tighter-2 sm:text-6xl md:text-7xl">
               The t-shirt,
               <br />
               <span className="italic">reduced</span> to its
@@ -89,21 +97,17 @@ export default function Home() {
           {/* Hero visual */}
           <div className="relative fade-up" style={{ animationDelay: "120ms" }}>
             <div className="grid grid-cols-2 gap-4">
-              {featured.slice(0, 2).map((p, i) => (
+              {heroTees.map(({ product: p, colour }, i) => (
                 <Link
                   key={p.id}
                   to={`/shop/${p.id}`}
-                  className={`group block overflow-hidden rounded-sm bg-mist ${
-                    i === 1 ? "mt-10" : ""
-                  }`}
+                  className={`group relative block aspect-[4/5] overflow-hidden bg-paper ${i === 1 ? "mt-10" : ""}`}
                 >
-                  <div className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                    <ProductImage
-                      color={p.color}
-                      colorName={p.colorName}
-                      className="h-full w-full"
-                    />
-                  </div>
+                  <img
+                    src={p.mockups[colour]}
+                    alt={`${p.name}, ${TEE_LABEL[colour]}`}
+                    className="absolute inset-0 h-full w-full object-contain p-2 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
                 </Link>
               ))}
             </div>
@@ -111,7 +115,7 @@ export default function Home() {
               <span className="uppercase tracking-[0.18em]">
                 {featured[0]?.name}
               </span>
-              <span className="tabular-nums">from $38</span>
+              <span className="tabular-nums">${featured[0]?.price}</span>
             </div>
           </div>
         </div>
@@ -271,10 +275,8 @@ export default function Home() {
 
       {/* Editorial closing */}
       <section className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-stone">
-          Teemboo
-        </p>
-        <p className="mt-6 font-display text-2xl font-light leading-relaxed tracking-tighter-2 sm:text-3xl">
+        <img src="/logo-elephant.svg" alt="Teemboo" className="mx-auto h-28 w-auto sm:h-36" />
+        <p className="mt-12 font-display text-2xl font-light leading-relaxed tracking-tighter-2 sm:text-3xl">
           “The best t-shirt is the one you forget you're wearing — until you
           reach for it again the next morning.”
         </p>
