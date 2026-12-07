@@ -36,10 +36,10 @@ MANIFEST = ROOT / "src" / "data" / "mockups.json"
 
 # Torso box on the 800x1000 Euroton blanks: (width, height, x, y), from the Bosnian Dragons mockup script.
 TORSO = (386, 750, 210, 175)
-# (max width, max height, top offset) as fractions of the torso box. A bit smaller than the
+# (max width, max height, top offset) as fractions of the torso box. Smaller than the
 # Bosnian Dragons player prints (0.50, 0.49, 0.1575), so the figure reads as a chest print.
-FIT_FIGURE = (0.38, 0.37, 0.15)  # standing figures
-FIT_WIDE = (0.48, 0.30, 0.15)    # wide designs (Abbey Road, Daft Punk, glasses) need more width
+FIT_FIGURE = (0.32, 0.31, 0.15)  # standing figures
+FIT_WIDE = (0.40, 0.25, 0.15)    # wide designs (Abbey Road, Daft Punk, glasses) need more width
 
 # Shop design id -> print file name in teemboo-design/design/*/print.
 DESIGNS = {

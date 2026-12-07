@@ -195,6 +195,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["neo"],
     description:
       "Long black coat, round sunglasses, white shirt and a thin black tie. The sunglasses do the talking.",
@@ -215,6 +216,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["marty"],
     description:
       "The red puffer vest over a denim jacket. One look and it's 1985 again.",
@@ -235,6 +237,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["mia"],
     description:
       "Black bob with bangs, oversized white shirt, cigarette in hand. Cult cool, no face needed.",
@@ -255,6 +258,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["bride"],
     description:
       "Yellow tracksuit with the black stripe, katana by her side. The highest-contrast print in the line.",
@@ -275,6 +279,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["indy"],
     description:
       "Fedora, leather jacket, satchel and a coiled whip. Readable from across the room.",
@@ -295,6 +300,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["don"],
     description:
       "Seated in a tuxedo with an orange cat in his lap. Classic cinema in a single figure.",
@@ -315,6 +321,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["forrest"],
     description:
       "Blue polo, khakis, a maroon cap and those running shoes. The friendliest tee we make.",
@@ -335,6 +342,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["harry"],
     description:
       "Round glasses, maroon scarf, long black coat and a wand at the ready.",
@@ -355,6 +363,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["glasses-scar"],
     description:
       "Just the round glasses and the lightning scar. Minimal, and still unmistakable.",
@@ -375,6 +384,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Music",
     mockups: MOCKUPS["abbey-road"],
     description:
       "Four figures crossing the street, single file. The most famous walk in music.",
@@ -395,6 +405,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Music",
     mockups: MOCKUPS["mj"],
     description:
       "Red jacket, black fedora, one white glove. Pure pop history.",
@@ -415,6 +426,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Music",
     mockups: MOCKUPS["freddie"],
     description:
       "Yellow military jacket, white tank and the microphone stand. Stadium energy.",
@@ -435,6 +447,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["player-456"],
     description:
       "The green tracksuit and the number on the chest. Works on any colour, shown here on Ink.",
@@ -455,6 +468,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["heisenberg"],
     description:
       "Black pork-pie hat, sunglasses, black jacket over an olive shirt.",
@@ -475,6 +489,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["hazmat"],
     description:
       "The yellow hazmat suit, hood up, respirator on. Cook responsibly.",
@@ -495,6 +510,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Music",
     mockups: MOCKUPS["daft-punk"],
     description:
       "Two figures in black leather, one silver helmet and one gold. The helmets are the whole story.",
@@ -515,6 +531,7 @@ export const products: Product[] = [
     color: "#141414",
     colorName: "Black",
     category: "Faceless",
+    theme: "Music",
     mockups: MOCKUPS["elvis"],
     description:
       "White jumpsuit, high collar, gold belt and the black pompadour. Printed with a light outline for dark cotton.",
@@ -535,6 +552,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["dorothy"],
     description:
       "Blue gingham, braids with bows, ruby slippers and Toto peeking out of the basket.",
@@ -555,6 +573,7 @@ export const products: Product[] = [
     color: "#ffffff",
     colorName: "White",
     category: "Faceless",
+    theme: "Movies",
     mockups: MOCKUPS["shelby"],
     description:
       "Flat cap pulled low, long overcoat, waistcoat with a watch chain. By order of the outfit.",
