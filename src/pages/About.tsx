@@ -35,7 +35,7 @@ const steps = [
 const faqs = [
   {
     q: "What fit should I expect?",
-    a: "Our Essentials run true to size with a relaxed, everyday body. The Box Tee is intentionally boxy and slightly cropped. When in doubt, take your usual size.",
+    a: "Our tees run true to size with a relaxed, everyday body. When in doubt, take your usual size.",
   },
   {
     q: "How should I care for my tee?",

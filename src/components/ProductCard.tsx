@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import type { Product, TeeColour } from "../types";
 import { formatPrice } from "../utils/format";
 import { TEE_HEX, TEE_LABEL, teeColours } from "../utils/tee";
-import ProductImage from "./ProductImage";
 
 interface ProductCardProps {
   product: Product;
@@ -16,7 +15,6 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
   const colours = teeColours(product);
   const [hovered, setHovered] = useState<TeeColour | null>(null);
   const shown = hovered ?? colours[0];
-  const photo = shown ? product.mockups?.[shown] : undefined;
 
   return (
     <Link
@@ -25,29 +23,16 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-paper">
-        {photo ? (
-          <img
-            src={photo}
-            alt={`${product.name}, ${TEE_LABEL[shown]}`}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-contain p-4 mix-blend-multiply transition duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <ProductImage
-            color={product.color}
-            colorName={product.colorName}
-            className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-        )}
+        <img
+          src={product.mockups[shown]}
+          alt={`${product.name}, ${TEE_LABEL[shown]}`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-contain p-4 mix-blend-multiply transition duration-300 group-hover:scale-105"
+        />
         <div className="absolute left-3 top-3 flex gap-2">
           {product.isNew && (
             <span className="bg-paper/90 px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-ink">
               New
-            </span>
-          )}
-          {product.category === "Limited" && (
-            <span className="bg-ink px-2 py-1 text-[10px] uppercase tracking-[0.18em] text-paper">
-              Limited
             </span>
           )}
         </div>

@@ -19,5 +19,5 @@ export const TEE_HEX: Record<TeeColour, string> = {
 
 /** Tee colours a product's design is sold in, in swatch order. */
 export function teeColours(product: Product): TeeColour[] {
-  return TEE_COLOURS.filter((c) => product.mockups?.[c]);
+  return TEE_COLOURS.filter((c) => product.mockups[c]);
 }

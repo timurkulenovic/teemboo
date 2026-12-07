@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { CartItem, Product, Size, TeeColour } from "../types";
+import { getProduct } from "../data/products";
 
 interface CartContextValue {
   items: CartItem[];
@@ -16,16 +17,16 @@ interface CartContextValue {
   subtotal: number;
   open: () => void;
   close: () => void;
-  add: (product: Product, size: Size, quantity?: number, colour?: TeeColour) => void;
-  remove: (productId: string, size: Size, colour?: TeeColour) => void;
-  setQuantity: (productId: string, size: Size, quantity: number, colour?: TeeColour) => void;
+  add: (product: Product, size: Size, quantity: number, colour: TeeColour) => void;
+  remove: (productId: string, size: Size, colour: TeeColour) => void;
+  setQuantity: (productId: string, size: Size, quantity: number, colour: TeeColour) => void;
   clear: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "teemboo-cart";
 
-const same = (i: CartItem, productId: string, size: Size, colour?: TeeColour) =>
+const same = (i: CartItem, productId: string, size: Size, colour: TeeColour) =>
   i.product.id === productId && i.size === size && i.colour === colour;
 
 function loadInitial(): CartItem[] {
@@ -34,7 +35,11 @@ function loadInitial(): CartItem[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as CartItem[];
     if (!Array.isArray(parsed)) return [];
-    return parsed;
+    // Refresh each product from the catalogue and drop items that no longer exist or lack a colour.
+    return parsed.flatMap((item) => {
+      const product = getProduct(item.product?.id);
+      return product && item.colour && product.mockups[item.colour] ? [{ ...item, product }] : [];
+    });
   } catch {
     return [];
   }
@@ -52,7 +57,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  const add = useCallback((product: Product, size: Size, quantity = 1, colour?: TeeColour) => {
+  const add = useCallback((product: Product, size: Size, quantity: number, colour: TeeColour) => {
     setItems((prev) => {
       const existing = prev.find((i) => same(i, product.id, size, colour));
       if (existing) {
@@ -65,12 +70,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   }, []);
 
-  const remove = useCallback((productId: string, size: Size, colour?: TeeColour) => {
+  const remove = useCallback((productId: string, size: Size, colour: TeeColour) => {
     setItems((prev) => prev.filter((i) => !same(i, productId, size, colour)));
   }, []);
 
   const setQuantity = useCallback(
-    (productId: string, size: Size, quantity: number, colour?: TeeColour) => {
+    (productId: string, size: Size, quantity: number, colour: TeeColour) => {
       setItems((prev) =>
         prev
           .map((i) =>

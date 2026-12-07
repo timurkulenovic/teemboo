@@ -1,7 +1,7 @@
 export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL";
 
-/** Sub-group of the Faceless prints */
-export type Theme = "Movies" | "Music" | "Sport";
+/** Shop tabs: every tee is a faceless print from one of these */
+export type Category = "Movies" | "Music" | "Sport";
 
 /** Colours of the photo t-shirt blanks the printed designs come on */
 export type TeeColour = "black" | "grey" | "blue" | "white";
@@ -11,14 +11,10 @@ export interface Product {
   name: string;
   subtitle: string;
   price: number;
-  /** Tailwind-friendly hex used to render the garment swatch */
-  color: string;
-  colorName: string;
-  category: "Essentials" | "Collections" | "Limited" | "Faceless";
-  /** for Faceless prints: Movies (films and TV), Music or Sport */
-  theme?: Theme;
-  /** Photo mockups of a printed design, one per tee colour it is sold in */
-  mockups?: Partial<Record<TeeColour, string>>;
+  /** Movies covers films and TV shows */
+  category: Category;
+  /** Photo mockups of the printed design, one per tee colour it is sold in */
+  mockups: Partial<Record<TeeColour, string>>;
   description: string;
   details: string[];
   sizes: Size[];
@@ -29,7 +25,6 @@ export interface Product {
 export interface CartItem {
   product: Product;
   size: Size;
-  /** chosen tee colour, for products with photo mockups */
-  colour?: TeeColour;
+  colour: TeeColour;
   quantity: number;
 }

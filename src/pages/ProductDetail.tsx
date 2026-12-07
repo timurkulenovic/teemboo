@@ -6,7 +6,6 @@ import type { Size, TeeColour } from "../types";
 import { TEE_LABEL, teeColours } from "../utils/tee";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../context/CartContext";
-import ProductImage from "../components/ProductImage";
 import ProductCard from "../components/ProductCard";
 
 export default function ProductDetail() {
@@ -20,7 +19,7 @@ export default function ProductDetail() {
   const colours = product ? teeColours(product) : [];
   const [colour, setColour] = useState<TeeColour | undefined>(colours[0]);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const photo = colour ? product?.mockups?.[colour] : undefined;
+  const photo = colour ? product?.mockups[colour] : undefined;
 
   useEffect(() => {
     setSize(null);
@@ -67,7 +66,7 @@ export default function ProductDetail() {
     .slice(0, 4);
 
   const handleAdd = () => {
-    if (!size) return;
+    if (!size || !colour) return;
     add(product, size, qty, colour);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
@@ -91,8 +90,8 @@ export default function ProductDetail() {
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Image column */}
           <div className="flex flex-col gap-4 fade-up">
-            {photo ? (
-              // Printed tees: the photo of the chosen colour, laid out like the Bosnian Dragons shop.
+            {/* Photo of the chosen colour, laid out like the Bosnian Dragons shop */}
+            {photo && (
               <div className="relative aspect-square overflow-hidden bg-paper">
                 <img
                   src={photo}
@@ -110,31 +109,6 @@ export default function ProductDetail() {
                   </span>
                 </button>
               </div>
-            ) : (
-              <>
-                <div className="overflow-hidden rounded-sm bg-mist">
-                  <ProductImage
-                    color={product.color}
-                    colorName={product.colorName}
-                    className="aspect-[4/5] w-full"
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-4">
-                  {[
-                    { color: product.color, name: product.colorName },
-                    { color: "#e9e6df", name: "Bone" },
-                    { color: "#1f1f1f", name: "Ink" },
-                  ].map((sw) => (
-                    <div key={sw.name} className="overflow-hidden rounded-sm bg-mist">
-                      <ProductImage
-                        color={sw.color}
-                        colorName={sw.name}
-                        className="aspect-[4/5] w-full opacity-80"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </>
             )}
           </div>
 
@@ -147,11 +121,6 @@ export default function ProductDetail() {
               {product.isNew && (
                 <span className="border border-ink px-2 py-0.5 text-[10px] uppercase tracking-[0.18em]">
                   New
-                </span>
-              )}
-              {product.category === "Limited" && (
-                <span className="bg-ink px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-paper">
-                  Limited
                 </span>
               )}
             </div>
@@ -169,7 +138,7 @@ export default function ProductDetail() {
             </p>
 
             {/* Colour selector: a small photo of each tee colour */}
-            {colours.length > 0 && (
+            {colours.length > 1 && (
               <div className="mt-8">
                 <span className="text-[11px] uppercase tracking-[0.2em] text-stone">
                   Colour{colour ? ` — ${TEE_LABEL[colour]}` : ""}
@@ -187,7 +156,7 @@ export default function ProductDetail() {
                       }`}
                     >
                       <span className="relative block aspect-square w-full bg-paper">
-                        <img src={product.mockups?.[c]} alt="" className="absolute inset-0 h-full w-full object-contain p-1 mix-blend-multiply" />
+                        <img src={product.mockups[c]} alt="" className="absolute inset-0 h-full w-full object-contain p-1 mix-blend-multiply" />
                       </span>
                       <span className={c === colour ? "font-semibold text-ink" : "text-stone"}>{TEE_LABEL[c]}</span>
                     </button>

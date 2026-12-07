@@ -61,9 +61,9 @@ export default function Footer() {
             title="Shop"
             links={[
               { label: "All Tees", to: "/shop" },
-              { label: "Essentials", to: "/shop?category=Essentials" },
-              { label: "Collections", to: "/shop?category=Collections" },
-              { label: "Limited", to: "/shop?category=Limited" },
+              { label: "Movies", to: "/shop?category=Movies" },
+              { label: "Music", to: "/shop?category=Music" },
+              { label: "Sport", to: "/shop?category=Sport" },
             ]}
           />
 

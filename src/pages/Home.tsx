@@ -2,33 +2,35 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { products } from "../data/products";
 import ProductCard from "../components/ProductCard";
-import ProductImage from "../components/ProductImage";
+import { TEE_LABEL, teeColours } from "../utils/tee";
 
 const featured = products.filter((p) => p.featured).slice(0, 3);
 const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
 
 const categories = [
   {
-    name: "Essentials",
-    blurb: "The everyday foundation.",
-    to: "/shop?category=Essentials",
+    name: "Movies",
+    blurb: "Films and TV, told by the outfit.",
+    to: "/shop?category=Movies",
   },
   {
-    name: "Collections",
-    blurb: "Seasonal studies in color.",
-    to: "/shop?category=Collections",
+    name: "Music",
+    blurb: "Stage looks you know by heart.",
+    to: "/shop?category=Music",
   },
   {
-    name: "Limited",
-    blurb: "Small runs, signed quietly.",
-    to: "/shop?category=Limited",
-  },
-  {
-    name: "Faceless",
-    blurb: "Icons, told by the outfit.",
-    to: "/shop?category=Faceless",
+    name: "Sport",
+    blurb: "Coming soon.",
+    to: "/shop?category=Sport",
   },
 ];
+
+// Hero: two featured tees, one on a light shirt and one on a dark shirt.
+const heroTees = featured.slice(0, 2).map((p, i) => {
+  const colours = teeColours(p);
+  const colour = (i === 0 ? colours.find((c) => c === "white") : colours.find((c) => c !== "white")) ?? colours[0];
+  return { product: p, colour };
+});
 
 const values = [
   {
@@ -95,21 +97,17 @@ export default function Home() {
           {/* Hero visual */}
           <div className="relative fade-up" style={{ animationDelay: "120ms" }}>
             <div className="grid grid-cols-2 gap-4">
-              {featured.slice(0, 2).map((p, i) => (
+              {heroTees.map(({ product: p, colour }, i) => (
                 <Link
                   key={p.id}
                   to={`/shop/${p.id}`}
-                  className={`group block overflow-hidden rounded-sm bg-mist ${
-                    i === 1 ? "mt-10" : ""
-                  }`}
+                  className={`group relative block aspect-[4/5] overflow-hidden bg-paper ${i === 1 ? "mt-10" : ""}`}
                 >
-                  <div className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                    <ProductImage
-                      color={p.color}
-                      colorName={p.colorName}
-                      className="h-full w-full"
-                    />
-                  </div>
+                  <img
+                    src={p.mockups[colour]}
+                    alt={`${p.name}, ${TEE_LABEL[colour]}`}
+                    className="absolute inset-0 h-full w-full object-contain p-2 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
                 </Link>
               ))}
             </div>
@@ -117,7 +115,7 @@ export default function Home() {
               <span className="uppercase tracking-[0.18em]">
                 {featured[0]?.name}
               </span>
-              <span className="tabular-nums">from $38</span>
+              <span className="tabular-nums">${featured[0]?.price}</span>
             </div>
           </div>
         </div>
@@ -220,7 +218,7 @@ export default function Home() {
             By category
           </h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-3">
           {categories.map((c) => (
             <Link
               key={c.name}

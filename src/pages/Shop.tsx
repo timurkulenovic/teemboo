@@ -1,12 +1,11 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { products } from "../data/products";
-import type { Product, Theme } from "../types";
+import type { Product } from "../types";
 import ProductCard from "../components/ProductCard";
 
-const CATEGORIES = ["All", "Essentials", "Collections", "Limited", "Faceless"] as const;
-// Faceless prints are grouped (and listed) in this order.
-const THEMES: Theme[] = ["Movies", "Music", "Sport"];
+// Tabs, also the order tees are listed in under "All". Movies covers films and TV shows.
+const CATEGORIES = ["All", "Movies", "Music", "Sport"] as const;
 
 const SORTS = [
   { id: "featured", label: "Featured" },
@@ -45,34 +44,24 @@ export default function Shop() {
     ? category
     : "All";
 
-  const theme = activeCategory === "Faceless" ? (THEMES.find((t) => t === params.get("theme")) ?? null) : null;
-
   const filtered = useMemo(() => {
     const base =
       activeCategory === "All"
         ? products
-        : products.filter((p) => p.category === activeCategory && (!theme || p.theme === theme));
+        : products.filter((p) => p.category === activeCategory);
     const sorted = sortProducts(base, sort);
-    // Faceless prints: Movies first, then Music, then Sport (stable, so the sort order holds inside each).
-    if (activeCategory === "Faceless" && sort === "featured") {
-      const rank = (p: Product) => (p.theme ? THEMES.indexOf(p.theme) : THEMES.length);
+    // Under "All": Movies first, then Music, then Sport (stable, so the sort order holds inside each).
+    if (activeCategory === "All" && sort === "featured") {
+      const rank = (p: Product) => CATEGORIES.indexOf(p.category);
       return [...sorted].sort((a, b) => rank(a) - rank(b));
     }
     return sorted;
-  }, [activeCategory, theme, sort]);
+  }, [activeCategory, sort]);
 
   const setCategory = (next: string) => {
     const nextParams = new URLSearchParams(params);
     if (next === "All") nextParams.delete("category");
     else nextParams.set("category", next);
-    nextParams.delete("theme");
-    setParams(nextParams, { replace: true });
-  };
-
-  const setTheme = (next: Theme | null) => {
-    const nextParams = new URLSearchParams(params);
-    if (next) nextParams.set("theme", next);
-    else nextParams.delete("theme");
     setParams(nextParams, { replace: true });
   };
 
@@ -140,22 +129,6 @@ export default function Shop() {
             </label>
           </div>
         </div>
-        {activeCategory === "Faceless" && (
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-5 pb-4 text-[11px] uppercase tracking-[0.18em] sm:px-8">
-            {[null, ...THEMES].map((t) => (
-              <button
-                key={t ?? "all"}
-                type="button"
-                onClick={() => setTheme(t)}
-                className={`py-1 transition-colors ${
-                  theme === t ? "text-ink underline decoration-1 underline-offset-[6px]" : "text-stone hover:text-ink"
-                }`}
-              >
-                {t ?? "All faceless"}
-              </button>
-            ))}
-          </div>
-        )}
       </section>
 
       {/* Grid */}
@@ -164,7 +137,7 @@ export default function Shop() {
           <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
             <p className="font-display text-2xl">Nothing here yet</p>
             <p className="text-sm text-stone">
-              {theme === "Sport"
+              {activeCategory === "Sport"
                 ? "Sport designs are coming soon."
                 : "No tees in this category. Try another filter."}
             </p>
