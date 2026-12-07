@@ -71,6 +71,7 @@ export default function CartDrawer() {
                     >
                       <ProductImage
                         color={item.product.color}
+                        design={item.product.design}
                         colorName={item.product.colorName}
                         className="h-24 w-24 rounded-sm"
                       />

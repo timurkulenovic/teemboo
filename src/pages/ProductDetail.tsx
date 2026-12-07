@@ -74,10 +74,17 @@ export default function ProductDetail() {
             <div className="overflow-hidden rounded-sm bg-mist">
               <ProductImage
                 color={product.color}
+                design={product.design}
                 colorName={product.colorName}
                 className="aspect-[4/5] w-full"
               />
             </div>
+            {product.design ? (
+              // Printed tees come in one colourway; show the artwork up close instead of other colours.
+              <div className="flex aspect-[2/1] items-center justify-center overflow-hidden rounded-sm bg-mist p-8">
+                <img src={product.design} alt={`${product.name} artwork`} className="max-h-full max-w-full object-contain" />
+              </div>
+            ) : (
             <div className="grid grid-cols-3 gap-4">
               {[
                 { color: product.color, name: product.colorName },
@@ -96,6 +103,7 @@ export default function ProductDetail() {
                 </div>
               ))}
             </div>
+            )}
           </div>
 
           {/* Info column */}

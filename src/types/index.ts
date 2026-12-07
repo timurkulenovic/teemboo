@@ -8,7 +8,9 @@ export interface Product {
   /** Tailwind-friendly hex used to render the garment swatch */
   color: string;
   colorName: string;
-  category: "Essentials" | "Collections" | "Limited";
+  category: "Essentials" | "Collections" | "Limited" | "Faceless";
+  /** Printed artwork (transparent image in /public), shown on the chest of the tee */
+  design?: string;
   description: string;
   details: string[];
   sizes: Size[];

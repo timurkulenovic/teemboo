@@ -18,6 +18,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
       <div className="relative overflow-hidden rounded-sm bg-mist">
         <ProductImage
           color={product.color}
+          design={product.design}
           colorName={product.colorName}
           className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />

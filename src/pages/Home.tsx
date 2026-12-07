@@ -23,6 +23,11 @@ const categories = [
     blurb: "Small runs, signed quietly.",
     to: "/shop?category=Limited",
   },
+  {
+    name: "Faceless",
+    blurb: "Icons, told by the outfit.",
+    to: "/shop?category=Faceless",
+  },
 ];
 
 const values = [
@@ -101,6 +106,7 @@ export default function Home() {
                   <div className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
                     <ProductImage
                       color={p.color}
+                      design={p.design}
                       colorName={p.colorName}
                       className="h-full w-full"
                     />
@@ -215,7 +221,7 @@ export default function Home() {
             By category
           </h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {categories.map((c) => (
             <Link
               key={c.name}

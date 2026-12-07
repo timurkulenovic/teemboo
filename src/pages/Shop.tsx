@@ -4,7 +4,7 @@ import { products } from "../data/products";
 import type { Product } from "../types";
 import ProductCard from "../components/ProductCard";
 
-const CATEGORIES = ["All", "Essentials", "Collections", "Limited"] as const;
+const CATEGORIES = ["All", "Essentials", "Collections", "Limited", "Faceless"] as const;
 
 const SORTS = [
   { id: "featured", label: "Featured" },
